@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles/styles.css">
+    <title>Libreta</title>
+</head>
+<body>
+    <header>
+        <h1>Libreta de Notas</h1>
+    </header>
+    <main>
+        <section>
+            <h2>Cargar datos</h2>
+            <form id="formAlumno">
+                <label for="nombreAlumno">Ingrese el nombre del alumno:</label>
+                <input type="text" id="nombreAlumno" name="nombreAlumno" required>
+                <br><br>
+                <label for="nombreMateria">Ingrese el nombre de la materia:</label>
+                <input type="text" id="nombreMateria" name="nombreMateria" required>
+                <label for="primeraNota">Ingrese la primera nota:</label>
+                <input type="number" id="primeraNota" name="primeraNota" min="0" max="10" required>
+                <label for="segundaNota">Ingrese la segunda nota:</label>
+                <input type="number" id="segundaNota" name="segundaNota" min="0" max="10" required>
+                <button type="submit">Guardar</button>
+            </form>
+        </section>
+        <section>
+            <h2>Mostrar datos</h2>
+            <table border="1">
+                <thead>
+                    <h2 id="nombreh2">Alumno: ...</h2>
+                    <tr>
+                        <th>Nombre de la Materia</th>
+                        <th>Primera Nota</th>
+                        <th>Segunda Nota</th>
+                    </tr>
+                </thead>
+                <tbody id="tablaLibreta">
+                    <!-- Los datos se mostrarán aquí dinámicamente -->
+                </tbody>
+            </table>
+            <button onclick="limpiarTabla()">Limpiar tabla</button>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2026 Libreta de Notas. Todos los derechos reservados.</p>
+    </footer>
+    <script src="js/script.js"></script>
+</body>
+</html>

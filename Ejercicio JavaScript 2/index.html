@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Alumnos App</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <h1>Gestión de Alumnos</h1>
+
+    <div class="container">
+
+        <!-- Botones -->
+        <div class="panel">
+            <h2>Acciones</h2>
+
+            <button onclick="mostrarArray(alumnos)">Mostrar alumnos</button>
+            <button onclick="calcularPromedioNotas()">Promedios</button>
+            <button onclick="ordenarAlumnosAlfabeticamente(); mostrarArray(alumnos)">Ordenar A-Z</button>
+            <button onclick="AprobadosDesaprobados()">Aprobados / Desaprobados</button>
+            <button onclick="agregarAlumno(); mostrarArray(alumnos)">Agregar alumno</button>
+
+            <hr>
+
+            <button onclick="mostrarArray(alumnosConcatenados)">Ver concatenados</button>
+            <button onclick="ordenarAlumnosConcatenados(); mostrarArray(alumnosConcatenados)">Ordenar concatenados</button>
+            <button onclick="alumnosAprobados()">Aprobados (concat)</button>
+            <button onclick="ordenarPorNotas()">Orden por notas</button>
+        </div>
+
+        <!-- Resultado -->
+        <div class="panel">
+            <h2>Resultado</h2>
+            <div id="resultado"></div>
+        </div>
+
+    </div>
+
+    <script src="js/script.js"></script>
+
+    <script>
+        function mostrarArray(array) {
+            const contenedor = document.getElementById("resultado");
+            contenedor.innerHTML = "";
+
+            array.forEach(alumno => {
+                const div = document.createElement("div");
+                div.classList.add("card");
+
+                div.innerHTML = `
+                    <h3>${alumno.nombre}</h3>
+                    <p><strong>Notas:</strong> ${alumno.notas.join(", ")}</p>
+                    <p><strong>Asistencia:</strong> ${alumno.asistencia}%</p>
+                `;
+
+                contenedor.appendChild(div);
+            });
+        }
+    </script>
+    <footer>
+        <p>&copy; 2026 Libreta de Notas. Todos los derechos reservados.</p>
+    </footer>
+</body>
+</html>
